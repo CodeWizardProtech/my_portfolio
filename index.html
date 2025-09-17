@@ -55,13 +55,13 @@
                         </svg>
                         RETOMAR
                     </a></li>
-                    <li><a href="#clientes" class="nav-item" data-section="clientes">
+                    <li><a href="#habilidades-projetos" class="nav-item" data-section="habilidades">
                         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                            <circle cx="9" cy="7" r="4"/>
-                            <path d="m22 21-3-3m0 0a6 6 0 1 0-8.485-8.485"/>
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
                         </svg>
-                        CLIENTES
+                        HABILIDADES
                     </a></li>
                     <li><a href="#precificacao" class="nav-item" data-section="precificacao">
                         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -70,7 +70,7 @@
                         </svg>
                         PRECIFICAÇÃO
                     </a></li>
-                    <li><a href="#blogue" class="nav-item" data-section="blogue">
+                    <li><a href="blog.html" class="nav-item" data-section="blogue">
                         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
                             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
@@ -132,7 +132,11 @@
                         <div class="hero-image-border"></div>
                     </div>
                     <h1 class="hero-title">Marcos Roberto</h1>
-                    <p class="hero-subtitle">Eu sou <span id="typing-text" class="typing-text">desenvolvedor</span><span class="typing-cursor">|</span></p>
+                    <p class="hero-subtitle">
+  <span style="display: inline-flex; align-items: center;">
+    Eu sou <span id="typing-text" class="typing-text">desenvolvedor</span><span class="typing-cursor"></span>
+  </span>
+</p>
                     <a href="#contato" class="hero-contact-link">Contate-me</a>
                 </div>
             </div>
@@ -178,7 +182,7 @@
         </section>
 
         <!-- Pasta Section -->
-        <section class="section hidden" id="pasta">
+        <section class="section" id="pasta">
             <div class="container">
                 <div class="section-header">
                     <span class="eyebrow">PORTFÓLIO</span>
@@ -318,7 +322,7 @@
                 </div>
                 <div class="resume-tabs">
                     <button class="tab-btn active" data-tab="educacao">Educação</button>
-                    <button class="tab-btn" data-tab="habilidades">Profissional Habilidades</button>
+                    <button class="tab-btn" data-tab="habilidades">Habilidades Profissionais</button>
                     <button class="tab-btn" data-tab="experiencia">Experiência</button>
                     <button class="tab-btn" data-tab="entrevista">Entrevista</button>
                 </div>
@@ -328,13 +332,43 @@
                         <div class="timeline">
                             <div class="timeline-item">
                                 <div class="timeline-year">2007 - 2010</div>
-                                <div class="timeline-content">
+                                <div class="timeline-content education-content">
                                     <h3>Qualidade da Educação</h3>
                                     <div class="timeline-details">
                                         <div class="timeline-detail">
-                                            <h4>Portfólio Pessoal April Fools</h4>
+                                            <h4>Portfólio Pessoal 1º de Abril</h4>
+                                            <span class="timeline-company">Universidade de DVI (1997 - 2001)</span>
                                             <span class="score">4.30/5</span>
                                         </div>
+                                        <p>A educação deve ser muito interativa. Ut tincidunt est ac dolor aliquam sodales. Phasellus sed mauris hendrerit, laoreet sem in, lobortis mauris hendrerit ante.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-year">2000 - 2002</div>
+                                <div class="timeline-content education-content">
+                                    <h3>Exemplos de Portfólio Pessoal</h3>
+                                    <div class="timeline-details">
+                                        <div class="timeline-detail">
+                                            <h4>Faculdade de Estudos</h4>
+                                            <span class="timeline-company">Faculdade de Estudos (2000 - 2002)</span>
+                                            <span class="score">4.50/5</span>
+                                        </div>
+                                        <p>Mecenas finibus nec sem ut imperdiet. Ut tincidunt est ac dolor aliquam sodales. Phasellus sed mauris hendrerit, laoreet sem in, lobortis mauris hendrerit ante.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-year">1997 - 2001</div>
+                                <div class="timeline-content education-content">
+                                    <h3>Dicas para Portfólio Pessoal</h3>
+                                    <div class="timeline-details">
+                                        <div class="timeline-detail">
+                                            <h4>Universidade de Estudos</h4>
+                                            <span class="timeline-company">Universidade de Estudos (1997 - 2001)</span>
+                                            <span class="score">4.80/5</span>
+                                        </div>
+                                        <p>Se você for usar uma passagem. Ut tincidunt est ac dolor aliquam sodales. Phasellus sed mauris hendrerit, laoreet sem in, lobortis mauris hendrerit ante.</p>
                                     </div>
                                 </div>
                             </div>
@@ -347,23 +381,44 @@
                             <div class="skill-item">
                                 <h4>Frontend Development</h4>
                                 <div class="skill-bar">
-                                    <div class="skill-progress" style="width: 95%"></div>
+                                    <div class="skill-progress" data-width="95"></div>
                                 </div>
-                                <span class="skill-percentage">95%</span>
+                                <span class="skill-percentage">0%</span>
                             </div>
                             <div class="skill-item">
                                 <h4>Backend Development</h4>
                                 <div class="skill-bar">
-                                    <div class="skill-progress" style="width: 85%"></div>
+                                    <div class="skill-progress" data-width="85"></div>
                                 </div>
-                                <span class="skill-percentage">85%</span>
+                                <span class="skill-percentage">0%</span>
                             </div>
                             <div class="skill-item">
                                 <h4>UI/UX Design</h4>
                                 <div class="skill-bar">
-                                    <div class="skill-progress" style="width: 90%"></div>
+                                    <div class="skill-progress" data-width="90"></div>
                                 </div>
-                                <span class="skill-percentage">90%</span>
+                                <span class="skill-percentage">0%</span>
+                            </div>
+                            <div class="skill-item">
+                                <h4>Ciência de Dados</h4>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="88"></div>
+                                </div>
+                                <span class="skill-percentage">0%</span>
+                            </div>
+                            <div class="skill-item">
+                                <h4>Machine Learning</h4>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="85"></div>
+                                </div>
+                                <span class="skill-percentage">0%</span>
+                            </div>
+                            <div class="skill-item">
+                                <h4>Análise de Dados</h4>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="90"></div>
+                                </div>
+                                <span class="skill-percentage">0%</span>
                             </div>
                         </div>
                     </div>
@@ -373,12 +428,25 @@
                         <div class="timeline">
                             <div class="timeline-item">
                                 <div class="timeline-year">2007 - 2010</div>
-                                <div class="timeline-content">
-                                    <h3>Experiência de trabalho</h3>
+                                <div class="timeline-content experience-content">
+                                    <h3>Experiência Profissional</h3>
                                     <div class="timeline-details">
                                         <div class="timeline-detail">
                                             <h4>Diploma em Desenvolvimento Web</h4>
+                                            <span class="timeline-company">BSE em CSE (2004 - 2008)</span>
                                             <span class="score">4.70/5</span>
+                                        </div>
+                                        <p>A educação deve ser muito interativa. Ut tincidunt est ac dolor aliquam sodales. Phasellus sed mauris hendrerit, laoreet sem in, lobortis mauris hendrerit ante.</p>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="timeline-item">
+                                <div class="timeline-year">2004 - 2008</div>
+                                <div class="timeline-content experience-content">
+                                    <h3>Outra Experiência</h3>
+                                    <div class="timeline-details">
+                                        <div class="timeline-detail">
+                                            <h4>Desenvolvedor Sênior</h4>
                                         </div>
                                     </div>
                                 </div>
@@ -398,75 +466,301 @@
             </div>
         </section>
 
-        <!-- Clientes Section -->
-        <section class="section hidden" id="clientes">
+        <!-- Habilidades e Projetos Section -->
+        <section class="section hidden" id="habilidades-projetos">
             <div class="container">
                 <div class="section-header">
-                    <span class="eyebrow">CLIENTES</span>
-                    <h2>Empresas que confiaram no meu trabalho</h2>
+                    <span class="eyebrow">MEU MUNDO</span>
+                    <h2>Habilidades e Projetos</h2>
                 </div>
-                <div class="clients-grid">
-                    <div class="client-logo">
-                        <div class="logo-placeholder">CLIENT 1</div>
+                
+                <!-- Tabs Navigation -->
+                <div class="tabs-container">
+                    <div class="tabs-nav">
+                        <button class="tab-btn active" data-tab="tecnologias">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/>
+                                <line x1="16" y1="8" x2="2" y2="22"/>
+                                <line x1="17.5" y1="15" x2="9" y2="15"/>
+                            </svg>
+                            Tecnologias
+                        </button>
+                        <button class="tab-btn" data-tab="projetos">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            Projetos
+                        </button>
+                        <button class="tab-btn" data-tab="cursos">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                            Cursos
+                        </button>
+                        <div class="tab-indicator"></div>
                     </div>
-                    <div class="client-logo">
-                        <div class="logo-placeholder">CLIENT 2</div>
-                    </div>
-                    <div class="client-logo">
-                        <div class="logo-placeholder">CLIENT 3</div>
-                    </div>
-                    <div class="client-logo">
-                        <div class="logo-placeholder">CLIENT 4</div>
+                    
+                    <!-- Tabs Content -->
+                    <div class="tabs-content">
+                        <!-- Tecnologias Tab -->
+                        <div class="tab-panel active" id="tecnologias" style="margin-top: 2rem;">
+                           <h3>Meus Conhecimentos</h3>
+                            <p class="skills-intro" style="margin-bottom: 2rem; color: var(--color-gray-light);">
+                            <div class="skills-grid">
+                                <div class="skill-card" data-skill-level="90">
+                                    <div class="skill-icon">
+                                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+                                    </div>
+                                    <h4>Python</h4>
+                                    <div class="skill-level">
+                                        <div class="skill-progress"></div>
+                                    </div>
+                                    <span class="skill-percent">90%</span>
+                                </div>
+                                <div class="skill-card" data-skill-level="85">
+                                    <div class="skill-icon">
+                                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+                                    </div>
+                                    <h4>JavaScript</h4>
+                                    <div class="skill-level">
+                                        <div class="skill-progress"></div>
+                                    </div>
+                                    <span class="skill-percent">85%</span>
+                                </div>
+                                <div class="skill-card" data-skill-level="80">
+                                    <div class="skill-icon">
+                                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
+                                    </div>
+                                    <h4>HTML5</h4>
+                                    <div class="skill-level">
+                                        <div class="skill-progress"></div>
+                                    </div>
+                                    <span class="skill-percent">80%</span>
+                                </div>
+                                <div class="skill-card" data-skill-level="75">
+                                    <div class="skill-icon">
+                                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
+                                    </div>
+                                    <h4>CSS3</h4>
+                                    <div class="skill-level">
+                                        <div class="skill-progress"></div>
+                                    </div>
+                                    <span class="skill-percent">75%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Projetos Tab -->
+                        <div class="tab-panel" id="projetos">
+                            <h3>Meus Projetos</h3>
+                            <div class="projects-grid">
+                                <div class="project-card">
+                                    <div class="project-image">
+                                        <img src="https://via.placeholder.com/400x250?text=Projeto+1" alt="Projeto 1">
+                                    </div>
+                                    <div class="project-content">
+                                        <h4>Análise de Dados</h4>
+                                        <p>Análise exploratória de dados utilizando Python e bibliotecas como Pandas e Matplotlib.</p>
+                                        <div class="project-tags">
+                                            <span>Python</span>
+                                            <span>Pandas</span>
+                                            <span>DataViz</span>
+                                        </div>
+                                        <a href="#" class="project-link">Ver Projeto</a>
+                                    </div>
+                                </div>
+                                <div class="project-card">
+                                    <div class="project-image">
+                                        <img src="https://via.placeholder.com/400x250?text=Projeto+2" alt="Projeto 2">
+                                    </div>
+                                    <div class="project-content">
+                                        <h4>Dashboard Web</h4>
+                                        <p>Dashboard interativo para visualização de dados com JavaScript e Chart.js.</p>
+                                        <div class="project-tags">
+                                            <span>JavaScript</span>
+                                            <span>Chart.js</span>
+                                            <span>Responsivo</span>
+                                        </div>
+                                        <a href="#" class="project-link">Ver Projeto</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Cursos Tab -->
+                        <div class="tab-panel" id="cursos">
+                            <h3>Cursos e Certificações</h3>
+                            <div class="courses-timeline">
+                                <div class="course-item">
+                                    <div class="course-dot"></div>
+                                    <div class="course-content">
+                                        <h4>Ciência de Dados - Curso Completo</h4>
+                                        <span class="course-institution">Data Science Academy</span>
+                                        <span class="course-date">2023</span>
+                                        <p>Curso abrangente sobre análise de dados, machine learning e visualização.</p>
+                                    </div>
+                                </div>
+                                <div class="course-item">
+                                    <div class="course-dot"></div>
+                                    <div class="course-content">
+                                        <h4>Desenvolvimento Web Moderno</h4>
+                                        <span class="course-institution">Udemy</span>
+                                        <span class="course-date">2022</span>
+                                        <p>HTML5, CSS3, JavaScript e frameworks modernos para desenvolvimento web.</p>
+                                    </div>
+                                </div>
+                                <div class="course-item">
+                                    <div class="course-dot"></div>
+                                    <div class="course-content">
+                                        <h4>Python para Análise de Dados</h4>
+                                        <span class="course-institution">Alura</span>
+                                        <span class="course-date">2021</span>
+                                        <p>Uso de Python, Pandas e NumPy para análise e manipulação de dados.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Precificação Section -->
-        <section class="section hidden" id="precificacao">
+        <section class="section" id="precificacao">
             <div class="container">
                 <div class="section-header">
-                    <span class="eyebrow">PRECIFICAÇÃO</span>
-                    <h2>Meus preços</h2>
+                    <span class="eyebrow">SERVIÇOS DE DADOS</span>
+                    <h2>Soluções em Ciência de Dados</h2>
                 </div>
-                <div class="pricing-grid">
-                    <div class="pricing-card">
-                        <div class="pricing-header">
-                            <h3>1 página</h3>
-                            <p class="pricing-subtitle">Elementor</p>
+                
+                <div class="data-science-carousel">
+                    <button class="carousel-arrow carousel-prev" aria-label="Anterior">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                    </button>
+                    
+                    <div class="carousel-container">
+                        <div class="carousel-track">
+                            <!-- Análise de Dados -->
+                            <div class="pricing-card active" data-theme="blue">
+                                <div class="pricing-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M21 21H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2z"/>
+                                        <path d="M7 10h10M7 14h7M7 7h10"/>
+                                    </svg>
+                                </div>
+                                <div class="pricing-header">
+                                    <h3>Análise de Dados</h3>
+                                    <p class="pricing-subtitle">Insights e Visualizações</p>
+                                </div>
+                                <div class="pricing-price">R$ 2.500<span>/projeto</span></div>
+                                <div class="pricing-description">
+                                    <p>Transforme seus dados em insights acionáveis com análises detalhadas e visualizações interativas.</p>
+                                </div>
+                                <ul class="pricing-features">
+                                    <li><span class="check">✓</span> Limpeza e preparação de dados</li>
+                                    <li><span class="check">✓</span> Análise exploratória (EDA)</li>
+                                    <li><span class="check">✓</span> Visualizações interativas</li>
+                                    <li><span class="check">✓</span> Relatório detalhado</li>
+                                    <li><span class="check">✓</span> 2 rodadas de revisão</li>
+                                </ul>
+                                <a href="#contato" class="btn btn--primary">Solicitar Orçamento</a>
+                            </div>
+
+                            <!-- Machine Learning -->
+                            <div class="pricing-card" data-theme="purple">
+                                <div class="pricing-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                        <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+                                    </svg>
+                                </div>
+                                <div class="pricing-header">
+                                    <h3>Machine Learning</h3>
+                                    <p class="pricing-subtitle">Modelos Preditivos</p>
+                                </div>
+                                <div class="pricing-price">R$ 5.000<span>/projeto</span></div>
+                                <div class="pricing-description">
+                                    <p>Desenvolva modelos preditivos personalizados para impulsionar sua tomada de decisão.</p>
+                                </div>
+                                <ul class="pricing-features">
+                                    <li><span class="check">✓</span> Pré-processamento de dados</li>
+                                    <li><span class="check">✓</span> Treinamento de modelos</li>
+                                    <li><span class="check">✓</span> Validação cruzada</li>
+                                    <li><span class="check">✓</span> API para integração</li>
+                                    <li><span class="check">✓</span> Documentação completa</li>
+                                </ul>
+                                <a href="#contato" class="btn btn--primary">Solicitar Orçamento</a>
+                            </div>
+
+                            <!-- Dashboard Personalizado -->
+                            <div class="pricing-card" data-theme="green">
+                                <div class="pricing-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                        <line x1="3" y1="9" x2="21" y2="9"/>
+                                        <line x1="9" y1="21" x2="9" y2="9"/>
+                                    </svg>
+                                </div>
+                                <div class="pricing-header">
+                                    <h3>Dashboard</h3>
+                                    <p class="pricing-subtitle">Visualização de Dados</p>
+                                </div>
+                                <div class="pricing-price">R$ 3.500<span>/projeto</span></div>
+                                <div class="pricing-description">
+                                    <p>Monitores e analise seus KPIs em tempo real com dashboards interativos e personalizados.</p>
+                                </div>
+                                <ul class="pricing-features">
+                                    <li><span class="check">✓</span> Design personalizado</li>
+                                    <li><span class="check">✓</span> Atualização em tempo real</li>
+                                    <li><span class="check">✓</span> Múltiplas visualizações</li>
+                                    <li><span class="check">✓</span> Acesso remoto</li>
+                                    <li><span class="check">✓</span> Suporte por 1 mês</li>
+                                </ul>
+                                <a href="#contato" class="btn btn--primary">Solicitar Orçamento</a>
+                            </div>
+
+                            <!-- Consultoria -->
+                            <div class="pricing-card" data-theme="orange">
+                                <div class="pricing-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                                    </svg>
+                                </div>
+                                <div class="pricing-header">
+                                    <h3>Consultoria</h3>
+                                    <p class="pricing-subtitle">Estratégia de Dados</p>
+                                </div>
+                                <div class="pricing-price">R$ 200<span>/hora</span></div>
+                                <div class="pricing-description">
+                                    <p>Orientação especializada para transformar seus dados em vantagem competitiva.</p>
+                                </div>
+                                <ul class="pricing-features">
+                                    <li><span class="check">✓</span> Estratégia de dados</li>
+                                    <li><span class="check">✓</span> Arquitetura de dados</li>
+                                    <li><span class="check">✓</span> Melhores práticas</li>
+                                    <li><span class="check">✓</span> Roadmap tecnológico</li>
+                                    <li><span class="check">✓</span> Suporte contínuo</li>
+                                </ul>
+                                <a href="#contato" class="btn btn--primary">Agendar Consulta</a>
+                            </div>
                         </div>
-                        <div class="pricing-price">$50.00</div>
-                        <div class="pricing-description">
-                            <p>Tornando este o primeiro gerador verdadeiro na Internet. Ele usa um Desenvolvimento de dicionário e plugin.</p>
-                        </div>
-                        <ul class="pricing-features">
-                            <li><span class="check">✓</span> 1 página com Elementor</li>
-                            <li><span class="check">✓</span> Personalização de design</li>
-                            <li><span class="check">✓</span> Design responsivo</li>
-                            <li><span class="check">✓</span> Upload de conteúdo</li>
-                            <li><span class="check">✓</span> Personalização de design</li>
-                            <li><span class="check">✓</span> 2 Plugins/Extensões</li>
-                        </ul>
-                        <div class="pricing-extra">
-                            <div class="extra-item">
-                                <span class="check">✓</span> Elementor de várias páginas
-                            </div>
-                            <div class="extra-item">
-                                <span class="check">✓</span> Design Figma
-                            </div>
-                            <div class="extra-item">
-                                <span class="check">✓</span> Projeto MAintaine
-                            </div>
-                            <div class="extra-item">
-                                <span class="check">✓</span> Upload de conteúdo
-                            </div>
-                            <div class="extra-item">
-                                <span class="check">✓</span> Projete com XD
-                            </div>
-                            <div class="extra-item">
-                                <span class="check">✓</span> 8 Plugins/Extensões
-                            </div>
-                        </div>
+                    </div>
+                    
+                    <button class="carousel-arrow carousel-next" aria-label="Próximo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </button>
+                    
+                    <div class="carousel-dots">
+                        <button class="dot active" aria-label="Slide 1"></button>
+                        <button class="dot" aria-label="Slide 2"></button>
+                        <button class="dot" aria-label="Slide 3"></button>
+                        <button class="dot" aria-label="Slide 4"></button>
                     </div>
                 </div>
             </div>
@@ -588,13 +882,79 @@
         </section>
     </main>
 
+    
+  <div id="scrollToTop">
+    <div class="inner-circle">
+      <div class="ring-loader"></div>
+      <span class="arrow">↓</span>
+    </div>
+  </div>
+  <style></style>
+
+
     <!-- Scroll to Top Button -->
-    <button class="scroll-top" id="scrollTop" aria-label="Voltar ao topo">
+   <!--  <button class="scroll-top" id="scrollTop" aria-label="Voltar ao topo">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="18,15 12,9 6,15"/>
         </svg>
-    </button>
+    </button> -->
+
+
+
+     <script>
+    const scrollBtn = document.getElementById("scrollToTop");
+    const ringLoader = document.querySelector(".ring-loader");
+    const arrow = document.querySelector(".arrow");
+
+    let currentDirection = "down";
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      const winHeight = window.innerHeight;
+      const scrollPercent = scrollTop / (docHeight - winHeight);
+      const angle = scrollPercent * 360;
+
+      // Atualiza o anel de loading
+      ringLoader.style.background = `conic-gradient(var(--color-accent) ${angle}deg, transparent ${angle}deg)`;
+
+      // Muda a seta apenas no topo ou no fundo
+      const atTop = scrollTop === 0;
+      const atBottom = Math.ceil(scrollTop + winHeight) >= docHeight;
+
+      if (atTop && currentDirection !== "down") {
+        arrow.textContent = "↓";
+        currentDirection = "down";
+      } else if (atBottom && currentDirection !== "up") {
+        arrow.textContent = "↑";
+        currentDirection = "up";
+      }
+    });
+
+    scrollBtn.addEventListener("click", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+
+      if (currentDirection === "down") {
+        window.scrollTo({ top: docHeight, behavior: "smooth" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  </script>
+
+
+
+
+
 
     <script src="script.js"></script>
+    <script src="js/smooth-scroll-polyfill.js"></script>
+    <script src="js/tabs.js"></script>
+    <script src="js/carousel.js"></script>
 </body>
+
+
+
+
 </html>
