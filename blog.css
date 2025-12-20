@@ -1,4 +1,8 @@
-/* Blog page styles - reusa variáveis e tipografia do styles.css */
+/**
+ * Blog page styles - reusa variáveis e tipografia do styles.css
+ *
+ * @format
+ */
 
 /* Reset util para elementos específicos da página */
 .sr-only {

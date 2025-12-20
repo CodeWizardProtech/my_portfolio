@@ -1,3 +1,5 @@
+/** @format */
+
 // Function to animate skill bars
 function animateSkillBars() {
   const skillBars = document.querySelectorAll(".skill-progress");
@@ -97,7 +99,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const ratio = entry.intersectionRatio;
       const rect = entry.boundingClientRect;
       const viewportHeight = window.innerHeight;
-      const visibleHeight = Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0);
+      const visibleHeight =
+        Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0);
       const visibleRatio = visibleHeight / viewportHeight;
 
       // Se a seção estiver mais visível que a atual, atualiza
@@ -154,7 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const typingTextElement = document.getElementById("typing-text");
   const cursorElement = document.querySelector(".typing-cursor");
   const containerElement = document.querySelector(".typing-text");
-  
+
   if (typingTextElement && cursorElement && containerElement) {
     const words = ["Desenvolvedor", "Designer", "Freelancer", "Analista/Dados"];
     let wordIndex = 0;
@@ -459,6 +462,33 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Função para ativar a aba de currículo quando o link do menu for clicado
+  function activateCvTab() {
+    const cvNavLink = document.querySelector(
+      '.nav-item[data-section="curriculo"]'
+    );
+    if (cvNavLink) {
+      cvNavLink.addEventListener("click", function (e) {
+        // Encontra o botão da aba "Baixar CV" e simula o clique
+        const cvTabButton = document.querySelector(
+          '.resume-tabs .tab-btn[data-tab="curriculo"]'
+        );
+        if (cvTabButton) {
+          e.preventDefault();
+          // Remove a classe ativa de todos os itens do menu
+          document
+            .querySelectorAll(".nav-item")
+            .forEach((item) => item.classList.remove("active"));
+          // Adiciona a classe ativa ao item clicado
+          this.classList.add("active");
+          // Ativa a aba de currículo
+          cvTabButton.click();
+          return false;
+        }
+      });
+    }
+  }
+
   // Inicializa a navegação quando o DOM estiver pronto
   if (
     document.readyState === "complete" ||
@@ -466,9 +496,63 @@ document.addEventListener("DOMContentLoaded", () => {
   ) {
     // Aguarda um pouco para garantir que o CSS esteja carregado
     setTimeout(checkInitialSection, 100);
+    setTimeout(initializeDownloadButton, 200);
+    setTimeout(activateCvTab, 300);
   } else {
     window.addEventListener("DOMContentLoaded", () => {
       setTimeout(checkInitialSection, 100);
+      setTimeout(initializeDownloadButton, 200);
+      setTimeout(activateCvTab, 300);
+    });
+  }
+
+  // Função para inicializar o botão de download com feedback visual
+  function initializeDownloadButton() {
+    const downloadBtn = document.getElementById("downloadCvBtn");
+    if (!downloadBtn) return;
+
+    const btnText = downloadBtn.querySelector(".btn-text");
+    const btnLoader = downloadBtn.querySelector(".btn-loader");
+    const downloadStatus = document.getElementById("downloadStatus");
+
+    downloadBtn.addEventListener("click", function (e) {
+      // Prevenir o comportamento padrão para controlar manualmente o download
+      e.preventDefault();
+
+      // Mostrar estado de carregamento
+      btnText.textContent = "Baixando...";
+      if (btnLoader) btnLoader.style.display = "inline-flex";
+      if (downloadStatus) {
+        downloadStatus.textContent = "Preparando seu download...";
+        downloadStatus.style.color = "var(--color-accent)";
+      }
+
+      // Simular um atraso para mostrar o feedback visual
+      setTimeout(() => {
+        // Criar um link temporário para o download
+        const link = document.createElement("a");
+        link.href = this.href;
+        link.download = this.download || "Curriculo_Marcos_Roberto.pdf";
+
+        // Disparar o download
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        // Atualizar o feedback
+        if (btnText) btnText.textContent = "✓ Download Concluído!";
+        if (btnLoader) btnLoader.style.display = "none";
+        if (downloadStatus) {
+          downloadStatus.textContent = "Obrigado por baixar meu currículo!";
+          downloadStatus.style.color = "#4CAF50";
+        }
+
+        // Resetar o botão após 3 segundos
+        setTimeout(() => {
+          if (btnText) btnText.innerHTML = "📄 Baixar Currículo em PDF";
+          if (downloadStatus) downloadStatus.textContent = "";
+        }, 3000);
+      }, 800);
     });
   }
 });
