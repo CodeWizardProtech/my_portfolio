@@ -43,6 +43,50 @@
   --font-weight-bold: 700;
 }
 
+/* Typing Animation */
+.typing-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1.5rem 0;
+  min-height: 2.5rem;
+}
+
+.typing-prefix {
+  color: var(--color-white);
+  font-size: 1.5rem;
+  margin-right: 0.5rem;
+  font-weight: var(--font-weight-normal);
+}
+
+.typing-text {
+  color: var(--color-accent);
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-normal);
+  min-width: 1px;
+  position: relative;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.5rem;
+  background-color: var(--color-accent);
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+}
+
+@keyframes blink {
+  from,
+  to {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
 /* Reset and Base Styles */
 * {
   margin: 0;
@@ -792,26 +836,42 @@ button[type="button"]:hover::before {
   border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* Text rotation effect */
-.typing-text {
-  display: inline-block;
-  color: #e91e63;
-  white-space: nowrap;
-  padding-right: 5px;
-  text-align: center;
+/* Text animation styles from user example */
+.hero-subtitle .prefix {
+  color: var(--color-white);
+  margin-right: 10px;
 }
 
-.typing-cursor {
-  display: inline-block;
-  width: 2px;
-  height: 1.2em;
-  background-color: #9796a0; /* Gray color */
+.hero-subtitle .text-wrapper {
   position: relative;
-  top: 2px;
-  margin-left: 2px;
-  opacity: 1; /* Remove blinking */
-  transition: all 0.1s ease;
-  pointer-events: none;
+  height: 1.2em; /* Adjusted to fit font */
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.hero-subtitle .text {
+  color: #ff2f6d; /* Color from user example */
+  white-space: nowrap;
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-weight: var(--font-weight-medium);
+}
+
+.hero-subtitle .bar {
+  position: absolute;
+  right: -2px;
+  top: -2px; /* Adjusted position */
+  width: 3px;
+  height: 1.4em; /* Match text height */
+  background: #ff2f6d; /* Color from user example */
+  animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 /* DEMOS Vertical Text */
@@ -1038,15 +1098,17 @@ button[type="button"]:hover::before {
 }
 
 .hero-subtitle {
-  font-size: 1.5rem;
+  font-size: 2rem; /* Aumentado para melhor visualização */
   color: var(--color-gray-light);
   font-weight: var(--font-weight-normal);
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  min-height: 2.5rem;
+  justify-content: center;
+  min-height: 3rem; /* Aumentado */
   margin: 1rem 0;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem; /* Aumentado */
+  flex-wrap: wrap; /* Para lidar com quebras de linha em telas pequenas */
 }
 
 /* Portfolio Grid */
@@ -3824,5 +3886,108 @@ body.menu-open {
     right: 20px;
     width: 45px;
     height: 45px;
+  }
+}
+
+/* Efeito de digitação estável - sem reflow */
+.typing-animation-container {
+  font-family: 'Inter', 'Poppins', 'Montserrat', sans-serif;
+  font-weight: 400;
+  font-size: 1.8rem;
+  margin: 1.5rem 0;
+  text-align: center;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.typing-static {
+  color: #ffffff;
+}
+
+.typing-dynamic {
+  color: #ff4d6d;
+  display: inline-block;
+  width: 9.5em;
+  text-align: left;
+  position: relative;
+}
+
+.typing-dynamic::after {
+  content: '|';
+  color: #888888;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .typing-animation-container {
+    font-size: 1.4rem;
+    margin: 1rem 0;
+  }
+  .typing-dynamic {
+    width: 8.5em;
+  }
+}
+
+@media (max-width: 480px) {
+  .typing-animation-container {
+    font-size: 1.2rem;
+  }
+  .typing-dynamic {
+    width: 7.5em;
+  }
+}
+
+/* Novo conteúdo animado - Eu sou Analista/Da */
+.animated-text-container {
+  margin: 1.5rem 0;
+  font-family: "Inter", "Poppins", "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 1.8rem;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.animated-text {
+  color: #ffffff;
+  display: inline-block;
+}
+
+.highlight-text {
+  color: #ff4d6d;
+  font-weight: 400;
+}
+
+.animated-cursor {
+  color: #ff4d6d;
+  animation: blink-cursor 1.2s infinite;
+  margin-left: 2px;
+}
+
+@keyframes blink-cursor {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Responsivo para o novo conteúdo */
+@media (max-width: 768px) {
+  .animated-text-container {
+    font-size: 1.4rem;
+    margin: 1rem 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .animated-text-container {
+    font-size: 1.2rem;
   }
 }

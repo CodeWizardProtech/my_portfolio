@@ -50,7 +50,62 @@ function checkSkillsTabVisibility() {
   });
 }
 
+// Typing Animation - Máquina de Estados Estável
+function initTypingAnimation() {
+  const textElement = document.getElementById("typing-dynamic");
+  if (!textElement) return;
+
+  const words = ["Analista/Dados", "Ciência/Dados", "Desenvolvedor"];
+  let wordIndex = 0;
+  let charIndex = 0;
+  let state = "typing";
+
+  function animate() {
+    const currentWord = words[wordIndex];
+
+    switch (state) {
+      case "typing":
+        textElement.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
+        if (charIndex >= currentWord.length) {
+          state = "pauseAfterTyping";
+          setTimeout(animate, 1500);
+        } else {
+          setTimeout(animate, 120);
+        }
+        break;
+
+      case "pauseAfterTyping":
+        state = "deleting";
+        setTimeout(animate, 100);
+        break;
+
+      case "deleting":
+        charIndex--;
+        textElement.textContent = currentWord.substring(0, charIndex);
+        if (charIndex <= 0) {
+          state = "pauseAfterDeleting";
+          setTimeout(animate, 300);
+        } else {
+          setTimeout(animate, 80);
+        }
+        break;
+
+      case "pauseAfterDeleting":
+        wordIndex = (wordIndex + 1) % words.length;
+        charIndex = 0;
+        state = "typing";
+        setTimeout(animate, 100);
+        break;
+    }
+  }
+
+  setTimeout(animate, 1000);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  // Initialize typing animation
+  initTypingAnimation();
   // Seleciona os elementos principais
   const sections = document.querySelectorAll(".section");
   const navItems = document.querySelectorAll(".nav-item");
@@ -153,42 +208,41 @@ document.addEventListener("DOMContentLoaded", () => {
   // Inicializa a verificação de visibilidade das abas de habilidades
   checkSkillsTabVisibility();
 
-  // Efeito de digitação
-  const typingTextElement = document.getElementById("typing-text");
-  const cursorElement = document.querySelector(".typing-cursor");
-  const containerElement = document.querySelector(".typing-text");
+  // Efeito de digitação - EXATAMENTE como no exemplo fornecido
+  const textEl = document.getElementById("typing-text");
 
-  if (typingTextElement && cursorElement && containerElement) {
-    const words = ["Desenvolvedor", "Designer", "Freelancer", "Analista/Dados"];
-    let wordIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
+  if (textEl) {
+    const texts = ["Analista de Dados", "Cientista de Dados", "Desenvolvedor"];
 
-    function type() {
-      const currentWord = words[wordIndex];
+    let textIndex = 0;
+    let charIndex = texts[textIndex].length;
+    let deleting = true;
 
-      if (isDeleting) {
+    function animate() {
+      const current = texts[textIndex];
+
+      if (deleting) {
         charIndex--;
+        textEl.textContent = current.substring(0, charIndex);
+
+        if (charIndex === 0) {
+          deleting = false;
+          textIndex = (textIndex + 1) % texts.length;
+        }
       } else {
         charIndex++;
+        textEl.textContent = texts[textIndex].substring(0, charIndex);
+
+        if (charIndex === texts[textIndex].length) {
+          deleting = true;
+        }
       }
 
-      typingTextElement.textContent = currentWord.substring(0, charIndex);
-
-      let typeSpeed = isDeleting ? 100 : 200;
-
-      if (!isDeleting && charIndex === currentWord.length) {
-        typeSpeed = 2000;
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        wordIndex = (wordIndex + 1) % words.length;
-        typeSpeed = 500;
-      }
-
-      setTimeout(type, typeSpeed);
+      // Velocidade controlada (mais lenta e elegante)
+      setTimeout(animate, deleting ? 130 : 180);
     }
-    type();
+
+    animate();
   }
 
   // Scrollspy for navigation - Usando IntersectionObserver para melhor performance
@@ -554,5 +608,43 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 3000);
       }, 800);
     });
+  }
+
+  // Special behavior: open projetos.html when user is on resume 'habilidades' tab
+  (function () {
+    const projetosNavLink = document.querySelector(
+      '.tabs-nav a[href="#projetos"]'
+    );
+    if (projetosNavLink) {
+      projetosNavLink.addEventListener("click", function (e) {
+        const habilidadesActive = document.querySelector(
+          '.resume-tabs .tab-btn[data-tab="habilidades"].active'
+        );
+        if (habilidadesActive) {
+          e.preventDefault();
+          window.location.href = "projetos.html";
+        }
+        // otherwise allow default anchor behavior (jump to section)
+      });
+    }
+  })();
+
+  // Novo efeito de digitação para "Eu sou Analista/Da"
+  const animatedHighlight = document.getElementById("animated-highlight");
+
+  if (animatedHighlight) {
+    const text = "Analista/Da";
+    let charIndex = 0;
+
+    function typeText() {
+      if (charIndex < text.length) {
+        animatedHighlight.textContent += text.charAt(charIndex);
+        charIndex++;
+        setTimeout(typeText, 180); // Velocidade de digitação
+      }
+    }
+
+    // Inicia a animação após um pequeno atraso
+    setTimeout(typeText, 1000);
   }
 });

@@ -302,11 +302,13 @@
                         <div class="hero-image-border"></div>
                     </div>
                     <h1 class="hero-title">Marcos Roberto</h1>
-                    <p class="hero-subtitle">
-  <span style="display: inline-flex; align-items: center;">
-    Eu sou <span id="typing-text" class="typing-text">desenvolvedor</span><span class="typing-cursor"></span>
-  </span>
-</p>
+                    
+                    <!-- Conteúdo animado com estrutura estável -->
+                    <div class="typing-animation-container">
+                        <span class="typing-static">Eu sou </span>
+                        <span class="typing-dynamic" id="typing-dynamic"></span>
+                    </div>
+                    
                     <a href="#contato" class="hero-contact-link">Contate-me</a>
                 </div>
             </div>
@@ -492,7 +494,6 @@
                 </div>
                 <div class="resume-tabs">
                     <button class="tab-btn active" data-tab="educacao">Educação</button>
-                    <button class="tab-btn" data-tab="habilidades">Habilidades</button>
                     <button class="tab-btn" data-tab="experiencia">Experiência</button>
                     <button class="tab-btn" data-tab="baixar-cv">Baixar CV</button>
                     <button class="tab-btn" data-tab="entrevista">Entrevista</button>
@@ -542,54 +543,6 @@
                                         <p>Se você for usar uma passagem. Ut tincidunt est ac dolor aliquam sodales. Phasellus sed mauris hendrerit, laoreet sem in, lobortis mauris hendrerit ante.</p>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Habilidades Tab -->
-                    <div class="tab-content" id="habilidades">
-                        <div class="skills-grid">
-                            <div class="skill-item">
-                                <h4>Frontend Development</h4>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-width="95"></div>
-                                </div>
-                                <span class="skill-percentage">0%</span>
-                            </div>
-                            <div class="skill-item">
-                                <h4>Backend Development</h4>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-width="85"></div>
-                                </div>
-                                <span class="skill-percentage">0%</span>
-                            </div>
-                            <div class="skill-item">
-                                <h4>UI/UX Design</h4>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-width="90"></div>
-                                </div>
-                                <span class="skill-percentage">0%</span>
-                            </div>
-                            <div class="skill-item">
-                                <h4>Ciência de Dados</h4>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-width="88"></div>
-                                </div>
-                                <span class="skill-percentage">0%</span>
-                            </div>
-                            <div class="skill-item">
-                                <h4>Machine Learning</h4>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-width="85"></div>
-                                </div>
-                                <span class="skill-percentage">0%</span>
-                            </div>
-                            <div class="skill-item">
-                                <h4>Análise de Dados</h4>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-width="90"></div>
-                                </div>
-                                <span class="skill-percentage">0%</span>
                             </div>
                         </div>
                     </div>
@@ -1134,6 +1087,14 @@
                 <!-- Tabs Navigation -->
                 <div class="tabs-container">
                     <div class="tabs-nav">
+                        <a href="habilidades.html" class="tab-btn" style="text-decoration: none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/>
+                                <line x1="16" y1="8" x2="2" y2="22"/>
+                                <line x1="17.5" y1="15" x2="9" y2="15"/>
+                            </svg>
+                            Habilidades
+                        </a>
                         <button class="tab-btn active" data-tab="tecnologias">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/>
@@ -1142,12 +1103,14 @@
                             </svg>
                             Tecnologias
                         </button>
-                        <a href="projetos.html" class="tab-btn" style="text-decoration: none;">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                            </svg>
-                            Projetos
-                        </a>
+                     <a href="projetos.html" class="tab-btn" style="text-decoration: none;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+    </svg>
+    Projetos
+</a>
+
+
                         <a href="cursos.html" class="tab-btn" style="text-decoration: none;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
@@ -1208,11 +1171,11 @@
                         </div>
                         
                         <!-- Projetos Tab -->
-                        <div class="tab-panel" id="projetos">
-                            <h2>Projetos</h2>
-                            <div class="projetos-grid">
+                        <!--<div class="tab-panel" id="projetos">
+                            <h2>Projetossfff</h2>
+                            <div class="projetos-grid">-->
                                 <!-- Projeto Grafo -->
-                                <div class="projeto-card">
+                                <!-- <div class="projeto-card">
                                     <div class="projeto-imagem">
                                         <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Projeto Grafo">
                                     </div>
@@ -1223,8 +1186,8 @@
                                     </div>
                                 </div>
 
-                                <!-- Reconhecimento por Voz -->
-                                <div class="projeto-card">
+                                 Reconhecimento por Voz 
+                               <!--<div class="projeto-card">
                                     <div class="projeto-imagem">
                                         <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Reconhecimento por Voz">
                                     </div>
@@ -1233,10 +1196,10 @@
                                         <p>Aplicação que utiliza reconhecimento de voz para interações automatizadas, explorando bibliotecas de IA.</p>
                                         <a href="https://github.com/DedicatedDevExpert/sistema_com_reconhecimento_por_voz" target="_blank" rel="noopener" class="btn btn-primary">Ver no GitHub</a>
                                     </div>
-                                </div>
+                                </div> -->
 
                                 <!-- Sleeparlet AI -->
-                                <div class="projeto-card">
+                                <!-- <div class="projeto-card">
                                     <div class="projeto-imagem">
                                         <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Sleeparlet AI">
                                     </div>
@@ -1246,9 +1209,9 @@
                                         <a href="https://github.com/DedicatedDevExpert/sleeparlet-ai_com_DeepLearning" target="_blank" rel="noopener" class="btn btn-primary">Ver no GitHub</a>
                                     </div>
                                 </div>
-
+ -->
                                 <!-- Driver Drowsiness AI -->
-                                <div class="projeto-card">
+                                <!-- <div class="projeto-card">
                                     <div class="projeto-imagem">
                                         <img src="https://images.unsplash.com/photo-1503376785-2ccf7692561e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Driver Drowsiness AI">
                                     </div>
@@ -1257,10 +1220,10 @@
                                         <p>Sistema de IA para detectar sonolência em motoristas, utilizando visão computacional e aprendizado de máquina.</p>
                                         <a href="https://github.com/DedicatedDevExpert/Driver-Drowsiness-AI" target="_blank" rel="noopener" class="btn btn-primary">Ver no GitHub</a>
                                     </div>
-                                </div>
+                                </div> -->
 
                                 <!-- Meu Projeto Neo4j -->
-                                <div class="projeto-card">
+                                <!-- <div class="projeto-card">
                                     <div class="projeto-imagem">
                                         <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Neo4j">
                                     </div>
@@ -1269,10 +1232,10 @@
                                         <p>Exploração de banco de dados orientado a grafos com Neo4j, aplicando conceitos de ciência de dados.</p>
                                         <a href="https://github.com/DedicatedDevExpert/meu_projeto_n4j" target="_blank" rel="noopener" class="btn btn-primary">Ver no GitHub</a>
                                     </div>
-                                </div>
+                                </div> -->
 
                                 <!-- Cinegraph -->
-                                <div class="projeto-card">
+                                <!-- <div class="projeto-card">
                                     <div class="projeto-imagem">
                                         <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Cinegraph">
                                     </div>
@@ -1283,10 +1246,10 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
                         
                         <!-- Cursos Tab -->
-                        <div class="tab-panel" id="cursos">
+                       <!--  <div class="tab-panel" id="cursos">
                             <h3>Cursos e Certificações</h3>
                             <div class="courses-timeline">
                                 <div class="course-item">
@@ -1317,7 +1280,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
             </div>
@@ -1326,29 +1289,28 @@
       
 
         <!-- Seção de Vídeo -->
-        <!--Video começa  aqui -->
-       <section class="video-section">
+        <section class="section" id="video">
+            <div class="video-section">
+                <!-- PLACEHOLDER -->
+                <div class="video-content" id="videoPlaceholder">
+                    <div class="video-button" id="playButton" aria-label="Reproduzir vídeo">
+                        <span>📱</span>
+                    </div>
+                </div>
 
-    <!-- PLACEHOLDER -->
-    <div class="video-content" id="videoPlaceholder">
-      <div class="video-button" id="playButton" aria-label="Reproduzir vídeo">
-        <span>📱</span>
-      </div>
-    </div>
-
-    <!-- VÍDEO YOUTUBE -->
-    <div class="video-iframe" id="videoContainer">
-      <div class="close-button" id="closeButton" aria-label="Fechar vídeo">✖</div>
-      <iframe
-        src=""
-        title="YouTube video player"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen>
-      </iframe>
-    </div>
-
-  </section>
+                <!-- VÍDEO YOUTUBE -->
+                <div class="video-iframe" id="videoContainer">
+                    <div class="close-button" id="closeButton" aria-label="Fechar vídeo">✖</div>
+                    <iframe
+                        src=""
+                        title="YouTube video player"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </section>
 
 
 
@@ -1540,6 +1502,7 @@
     <script src="script.js"></script>
     <script src="js/smooth-scroll-polyfill.js"></script>
     <script src="js/tabs.js"></script>
+    <script src="js/animation.js"></script>
     <script src="assets/js/video-section.js"></script>
     <script>
 

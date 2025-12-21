@@ -19,10 +19,11 @@ document.addEventListener("DOMContentLoaded", function() {
     // Adicionar evento de clique em cada botão de aba
     tabButtons.forEach(button => {
       button.addEventListener('click', function(e) {
-        e.preventDefault();
         const tabId = this.getAttribute('data-tab');
-        
-        if (this.classList.contains('active')) return; // Já está ativo, não faz nada
+        if(!tabId) {
+            return;
+        }
+        e.preventDefault();
         
         // Remover classe ativa de todos os botões e conteúdos
         tabButtons.forEach(btn => btn.classList.remove('active'));
@@ -73,8 +74,12 @@ document.addEventListener("DOMContentLoaded", function() {
 
     tabButtons.forEach(button => {
       button.addEventListener('click', function(e) {
-        e.preventDefault();
         const tabId = this.getAttribute('data-tab');
+
+        if (!tabId) {
+          return;
+        }
+        e.preventDefault();
 
         if (this.classList.contains('active')) return;
 

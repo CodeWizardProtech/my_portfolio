@@ -10,8 +10,63 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="../blog.css" />
+  <style>
+    .nav-back {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      font-family: inherit;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.05);
+      color: #9796a0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+      z-index: 1000;
+    }
+    .nav-back:hover {
+      background: #e91e63;
+      color: white;
+      border-color: #e91e63;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+    }
+    .nav-back:active {
+      transform: translateY(0);
+      transition: transform 0.1s ease;
+    }
+    .nav-back::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .nav-back:hover::before {
+      opacity: 0.3;
+    }
+  </style>
 </head>
 <body>
+  <a href="../index.html" class="nav-back">← Voltar</a>
+
   <header class="blog-header" role="banner">
     <div class="container blog-header__inner">
       <a class="blog-logo" href="../index.html" aria-label="Voltar para a Home">
@@ -25,9 +80,9 @@
         <ul>
           <li><a href="../index.html">Início</a></li>
           <li><a href="../blog.html?cat=noticias" data-category="noticias">Notícias</a></li>
-          <li><a href="../blog.html?cat=reviews" data-category="reviews">Reviews</a></li>
-          <li><a href="../blog.html?cat=livros" data-category="livros">Livros</a></li>
-          <li><a href="../blog.html?cat=outros" data-category="outros">Outros</a></li>
+          <li><a href="reviews.html" data-category="reviews">Reviews</a></li>
+          <li><a href="livros.html" data-category="livros">Livros</a></li>
+          <li><a href="outros.html" data-category="outros">Outros</a></li>
         </ul>
       </nav>
     </div>
