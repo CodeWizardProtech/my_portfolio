@@ -555,6 +555,27 @@ button[type="button"]:hover::before {
   flex-direction: column;
   box-sizing: border-box;
   gap: var(--spacing-xl);
+  position: relative;
+}
+
+.sidebar-content::before {
+  content: "";
+  position: absolute;
+  bottom: -300px;
+  left: 0;
+  right: 0;
+  height: calc(100% + 550px);
+  background: linear-gradient(to top, rgba(233, 30, 99, 0.08), rgba(255, 64, 129, 0.06), rgba(156, 39, 176, 0.04), rgba(103, 58, 183, 0.02), transparent);
+  border-radius: 8px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.profile-section,
+.nav-menu,
+.sidebar-contact-box {
+  position: relative;
+  z-index: 2;
 }
 
 /* Sidebar Contact Box */
@@ -628,12 +649,39 @@ button[type="button"]:hover::before {
   overflow: hidden;
   margin: 0 auto var(--spacing-lg);
   border: 3px solid var(--color-accent-subtle);
+  position: relative;
+  background: linear-gradient(to top, #e91e63, #ff4081, #9c27b0, #673ab7);
+  padding: 3px;
+}
+
+.profile-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(to top, rgba(233, 30, 99, 0.8), rgba(255, 64, 129, 0.6), rgba(156, 39, 176, 0.4), rgba(103, 58, 183, 0.2));
+  z-index: 1;
+  animation: gradientPulse 3s ease-in-out infinite;
+}
+
+@keyframes gradientPulse {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
 }
 
 .profile-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  position: relative;
+  z-index: 2;
+  border-radius: 50%;
 }
 
 /* Navigation */
@@ -1033,54 +1081,112 @@ button[type="button"]:hover::before {
   }
 }
 
+/* Hero Contact Link - Botão Contate-me com gradiente rosa para escuro */
+.hero-contact-link {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #ff69b4 0%, #1a1a1a 100%);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 0;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin-top: 1.5rem;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-contact-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #ff1493 0%, #000000 100%);
+  transition: left 0.3s ease;
+  z-index: -1;
+}
+
+.hero-contact-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 20, 147, 0.4);
+  color: #ffffff;
+}
+
+.hero-contact-link:hover::before {
+  left: 0;
+}
+
 /* Hero Contact Link */
 .hero-contact-link {
   display: inline-block;
-  padding: 0.8rem 2rem;
-  background-color: #111;
-  color: #ff007f;
+  padding: 1rem 2.5rem;
+  /* Gradiente mais escuro */
+  background: linear-gradient(135deg, #3a1f5a 0%, #5b2e7a 50%, #2b163f 100%);
+  color: #ffffff;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
   text-decoration: none;
   border: none;
-  border-radius: 0;
-  transition: all 0.3s ease;
-  text-shadow: 0 1px 2px rgba(255, 0, 127, 0.3);
-  box-shadow: 0 4px 15px rgba(17, 17, 17, 0.3);
+  border-radius: 50px;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, background 0.25s ease;
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 40px rgba(45, 20, 70, 0.45), 0 2px 10px rgba(0, 0, 0, 0.25);
   position: relative;
   overflow: hidden;
   z-index: 1;
+  font-size: 0.95rem;
 }
 
 .hero-contact-link::before {
   content: "";
   position: absolute;
   top: 0;
+  left: -110%;
+  width: 60%;
+  height: 200%;
+  /* brilho mais intenso que desliza */
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  transform: rotate(12deg);
+  transition: left 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* camada de brilho sutil no topo */
+.hero-contact-link::after {
+  content: "";
+  position: absolute;
   left: 0;
-  width: 0;
-  height: 100%;
-  background-color: rgba(255, 0, 127, 0.1);
-  transition: all 0.3s ease;
-  z-index: -1;
-  border-radius: 50px;
+  top: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.12), transparent 60%);
+  mix-blend-mode: screen;
+  border-top-left-radius: 50px;
+  border-top-right-radius: 50px;
+  z-index: 3;
+  pointer-events: none;
 }
 
 .hero-contact-link:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(17, 17, 17, 0.4);
-  color: #ff007f;
-  background-color: #1a1a1a;
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 22px 50px rgba(45, 20, 70, 0.6), 0 0 30px rgba(91, 46, 122, 0.22);
+  color: #fff;
+  /* leve clareamento do gradiente ao passar o mouse */
+  background: linear-gradient(135deg, #572a6f 0%, #6f3a95 50%, #3a1f5a 100%);
 }
 
 .hero-contact-link:hover::before {
-  width: 100%;
-  background-color: rgba(255, 0, 127, 0.15);
+  left: 120%;
 }
 
 .hero-contact-link:active {
-  transform: translateY(1px);
-  box-shadow: 0 2px 10px rgba(17, 17, 17, 0.3);
+  transform: translateY(-2px) scale(0.995);
+  box-shadow: 0 8px 20px rgba(20, 10, 40, 0.5) inset, 0 6px 18px rgba(0,0,0,0.35);
 }
 
 .hero-title {

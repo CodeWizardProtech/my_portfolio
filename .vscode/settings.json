@@ -3,5 +3,6 @@
   "powerquery.client.additionalSymbolsDirectories": [
     "c:/Users/marco/Downloads/meu_projeto_perfil/project/.vscode/excel-pq-symbols"
   ],
-  "livePreview.defaultPreviewPath": "/index.html"
+  "livePreview.defaultPreviewPath": "/index.html",
+  "editor.formatOnSave": true
 }
