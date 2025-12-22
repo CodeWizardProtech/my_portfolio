@@ -55,7 +55,7 @@ function initTypingAnimation() {
   const textElement = document.getElementById("typing-dynamic");
   if (!textElement) return;
 
-  const words = ["Analista/Dados", "Ciêntista/Dados", "Desenvolvedor","EngenheirO/Dados"];
+  const words = ["Analista/Dados", "Ciêntista/Dados", "Desenvolvedor","Engenheiro/Dados"];
   let wordIndex = 0;
   let charIndex = 0;
   let state = "typing";
