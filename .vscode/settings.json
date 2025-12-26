@@ -1,8 +1,6 @@
 {
-  "liveServer.settings.port": 5503,
   "powerquery.client.additionalSymbolsDirectories": [
-    "c:/Users/marco/Downloads/meu_projeto_perfil/project/.vscode/excel-pq-symbols"
-  ],
-  "livePreview.defaultPreviewPath": "/index.html",
-  "editor.formatOnSave": true
+    "c:/xampp/htdocs/blog/.vscode/excel-pq-symbols",
+    "c:/xampp/htdocs/blogs/.vscode/excel-pq-symbols"
+  ]
 }

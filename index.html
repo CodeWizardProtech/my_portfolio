@@ -452,7 +452,7 @@
                     <div class="portfolio-card">
                         <div class="portfolio-image">
                             <a href="#" class="image-link">
-                                <img src="../portifolio/cienciadados.png" alt="Análise de Dados" class="portfolio-img"/>
+                                <img src="./portifolio/analisedados.png" alt="Análise de Dados" class="portfolio-img"/>
                             </a>
                         </div>
                         <div class="portfolio-content">
@@ -472,7 +472,7 @@
                     <div class="portfolio-card">
                         <div class="portfolio-image">
                             <a href="#" class="image-link">
-                                <img src="../portifolio/analisedados.png" alt="Análise de Dados" class="portfolio-img"/>
+                                <img src="./portifolio/cienciadados.png" alt="Análise de Dados" class="portfolio-img"/>
                             </a>
                         </div>
                         <div class="portfolio-content">
@@ -1351,26 +1351,30 @@
                     <h2>Artigos recentes</h2>
                 </div>
                 <div class="blog-grid">
-                    <article class="blog-card">
-                        <div class="blog-image">
-                            <img src="https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=600&h=300&fit=crop" alt="Tendências de Design" />
-                        </div>
-                        <div class="blog-content">
-                            <span class="blog-date">15 Jan 2025</span>
-                            <h3>Tendências de Design para 2025</h3>
-                            <p>Descubra as principais tendências que dominarão o design digital neste ano.</p>
-                        </div>
-                    </article>
-                    <article class="blog-card">
-                        <div class="blog-image">
-                            <img src="https://images.pexels.com/photos/1181271/pexels-photo-1181271.jpeg?auto=compress&cs=tinysrgb&w=600&h=300&fit=crop" alt="Performance Web" />
-                        </div>
-                        <div class="blog-content">
-                            <span class="blog-date">10 Jan 2025</span>
-                            <h3>Otimização de Performance</h3>
-                            <p>Técnicas avançadas para melhorar a velocidade do seu website.</p>
-                        </div>
-                    </article>
+                    <a href="articles/novidades-front-end-2025.html" class="blog-link">
+                        <article class="blog-card">
+                            <div class="blog-image">
+                                <img src="https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=600&h=300&fit=crop" alt="Tendências de Design" />
+                            </div>
+                            <div class="blog-content">
+                                <span class="blog-date">15 Jan 2025</span>
+                                <h3>Tendências de Design para 2025</h3>
+                                <p>Descubra as principais tendências que dominarão o design digital neste ano.</p>
+                            </div>
+                        </article>
+                    </a>
+                    <a href="articles/performance-web-2025.html" class="blog-link">
+                        <article class="blog-card">
+                            <div class="blog-image">
+                                <img src="https://images.pexels.com/photos/1181271/pexels-photo-1181271.jpeg?auto=compress&cs=tinysrgb&w=600&h=300&fit=crop" alt="Performance Web" />
+                            </div>
+                            <div class="blog-content">
+                                <span class="blog-date">10 Jan 2025</span>
+                                <h3>Otimização de Performance</h3>
+                                <p>Técnicas avançadas para melhorar a velocidade do seu website.</p>
+                            </div>
+                        </article>
+                    </a>
                 </div>
             </div>
         </section>
@@ -1389,14 +1393,14 @@
                             <img src="https://images.pexels.com/photos/5667048/pexels-photo-5667048.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Contato" />
                         </div>
                         <div class="contact-person">
-                            <h3>Nevine Acotanza</h3>
-                            <p class="contact-role">Diretor de Operações</p>
+                            <h3>Marcos</h3>
+                            <p class="contact-role">Desenvolvedor</p>
                             <p class="contact-description">
                                 Estou disponível para trabalho freelance. Conecte-se comigo e ligue para minha conta.
                             </p>
                             <div class="contact-details">
-                                <p><strong>Telefone:</strong> +01234567890</p>
-                                <p><strong>Email:</strong> admin@example.com</p>
+                                <p><strong>Telefone:</strong> +55 64 99660-7188</p>
+                                <p><strong>Email:</strong> marcos@devdatascience.com</p>
                             </div>
                             <div class="social-links">
                                 <span class="social-title">ENCONTRE COMIGO</span>
@@ -1423,7 +1427,7 @@
 
                     <!-- Contact Form -->
                     <div class="contact-form-section">
-                    <form class="contact-form">
+                    <form id="contactForm" class="contact-form" action="contact.php" method="POST">
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="nome">SEU NOME</label>
@@ -1453,7 +1457,62 @@
                                 <polyline points="7,7 17,7 17,17"/>
                             </svg>
                         </button>
+                        <div id="form-message" class="form-message" style="display: none; margin-top: 20px; padding: 10px; border-radius: 4px; text-align: center;"></div>
                     </form>
+                    <script>
+                    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+                        e.preventDefault();
+                        
+                        const form = e.target;
+                        const formData = new FormData(form);
+                        const messageDiv = document.getElementById('form-message');
+                        const submitBtn = form.querySelector('button[type="submit"]');
+                        
+                        // Disable submit button to prevent multiple submissions
+                        submitBtn.disabled = true;
+                        submitBtn.innerHTML = 'ENVIANDO...';
+                        
+                        try {
+                            const response = await fetch(form.action, {
+                                method: 'POST',
+                                body: formData
+                            });
+                            
+                            // First, get the response as text to debug
+                            const responseText = await response.text();
+                            console.log('Raw response:', responseText);
+                            
+                            // Try to parse as JSON
+                            let data;
+                            try {
+                                data = JSON.parse(responseText);
+                            } catch (e) {
+                                console.error('Failed to parse JSON:', e);
+                                throw new Error('Resposta inválida do servidor');
+                            }
+                            
+                            if (data && data.success) {
+                                messageDiv.style.display = 'block';
+                                messageDiv.style.backgroundColor = '#d4edda';
+                                messageDiv.style.color = '#155724';
+                                messageDiv.textContent = data.message || 'Mensagem enviada com sucesso!';
+                                form.reset();
+                            } else {
+                                throw new Error(data.message || 'Erro ao enviar a mensagem');
+                            }
+                        } catch (error) {
+                            console.error('Form submission error:', error);
+                            messageDiv.style.display = 'block';
+                            messageDiv.style.backgroundColor = '#f8d7da';
+                            messageDiv.style.color = '#721c24';
+                            messageDiv.textContent = error.message || 'Ocorreu um erro ao enviar a mensagem. Por favor, tente novamente.';
+                        } finally {
+                            // Re-enable submit button
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = 'ENVIAR MENSAGEM <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7,7 17,7 17,17"/></svg>';
+                        }
+                    });
+                    </script>
                 </div>
             </div>
         </section>
@@ -1552,6 +1611,8 @@
         iframe.src = "";
     });
     </script>
+    <script src="contact-hostigator.js"></script>
+    <script src="/blog.js"></script>
 
 </body>
 
